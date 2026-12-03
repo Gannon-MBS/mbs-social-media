@@ -1,0 +1,178 @@
+/* ===== December 2026 story layouts ===== */
+.card .sfoot.bar{background:#002A3A;left:0;right:0;bottom:0;height:100px;padding:0 80px;color:rgba(255,255,255,.8)}
+
+/* s-restore: light, month of green tiles, test restore */
+.s-restore{background:#EEF3F4;color:#002A3A}
+.s-restore .H{position:absolute;left:80px;right:80px;top:60px;font-size:68px}
+.s-restore .H .acc{color:#16737B}
+.s-restore .win{position:absolute;left:80px;right:80px;top:275px;background:#fff;border-radius:24px;box-shadow:0 40px 80px rgba(0,43,56,.16);padding:0 0 26px}
+.s-restore .bar{display:flex;justify-content:space-between;align-items:center;background:#002A3A;color:#fff;padding:16px 28px;border-radius:24px 24px 0 0;font-size:21px}
+.s-restore .bar span{color:#9fd8d7;font-weight:600}
+.s-restore .grid{display:grid;grid-template-columns:repeat(14,1fr);gap:9px;padding:26px 30px 8px}
+.s-restore .grid i{font-style:normal;height:58px;border-radius:8px;background:#5DC4C3;color:#002A3A;font-weight:900;font-size:20px;display:flex;align-items:center;justify-content:center}
+.s-restore .ok{padding:10px 30px 0;font-size:25px;font-weight:600;color:#4c6b74}.s-restore .ok b{color:#16737B}
+.s-restore .test{margin:22px 30px 0;border:2px dashed #b9c6cb;border-radius:16px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+.s-restore .test small{display:block;font-size:17px;font-weight:700;color:#6B8790;text-transform:uppercase;letter-spacing:2px}
+.s-restore .test .nv{font-family:'Maven Pro',Inter,sans-serif;font-size:54px;font-weight:900;color:#002A3A}
+.s-restore .btn{background:#002A3A;color:#fff;font-weight:800;font-size:24px;padding:16px 24px;border-radius:12px}
+.s-restore .prog{margin:22px 30px 0;height:58px;border-radius:12px;background:#E1E8EA;position:relative;overflow:hidden}
+.s-restore .prog .fill{position:absolute;inset:0;background:#16737B;transform-origin:left}
+.s-restore .prog span{position:absolute;left:20px;top:14px;font-size:23px;font-weight:800;color:#fff;white-space:nowrap}
+.s-restore .prog .r1{opacity:0}
+.s-restore .cur{left:760px;top:420px}
+.card.anim.s-restore .fill{animation:mbsGrowX 1.2s ease-in-out calc(var(--d) + var(--off,0s)) both}
+.card.anim.s-restore .r1{animation:sOut .2s calc(5.2s + var(--off,0s)) both}
+.card.anim.s-restore .r2{animation:sIn .3s calc(5.2s + var(--off,0s)) both}
+.card.anim.s-restore .cur{animation:sCurR 1s cubic-bezier(.4,0,.2,1) calc(3.0s + var(--off,0s)) both}
+@keyframes sCurR{0%{transform:translate(260px,220px);opacity:0}20%{opacity:1}75%{transform:none}87%{transform:scale(.82)}100%{transform:none}}
+.s-restore .sub{position:absolute;left:80px;right:80px;top:870px;font-size:28px;font-weight:700;color:#16737B}
+
+/* s-win10: navy office, monitors scanned */
+.s-win10{background:#002A3A;color:#fff}
+.s-win10 .eb{position:absolute;left:80px;top:72px;font-weight:900;font-size:22px;letter-spacing:5px;text-transform:uppercase;color:#5DC4C3}
+.s-win10 .H{position:absolute;left:80px;right:80px;top:118px;font-size:74px}
+.s-win10 .H .acc{color:#5DC4C3}
+.s-win10 .pcs{position:absolute;left:50px;right:50px;top:350px;display:flex;justify-content:space-between}
+.s-win10 .pc{width:232px;text-align:center}
+.s-win10 .scr{height:180px;border-radius:14px;border:6px solid #3b5f6a;background:linear-gradient(135deg,#0c4a5a,#06323d);display:flex;align-items:center;justify-content:center;position:relative}
+.s-win10 .st{width:66px;height:34px;margin:0 auto;background:#3b5f6a;clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.s-win10 .pc b{display:block;margin-top:14px;font-size:25px;color:#cfe9ea}
+.s-win10 .os{font-weight:800;font-size:23px;padding:8px 12px;border-radius:10px}
+.s-win10 .os.ok{background:#5DC4C3;color:#002A3A}
+.s-win10 .os.bad{background:#fff;color:#002A3A}
+.s-win10 .pc.old .scr{border-color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.18)}
+.card.anim.s-win10 .os{animation:mbsPop .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + var(--off,0s)) both;opacity:0;transform:scale(.5)}
+.s-win10 .scan{position:absolute;top:335px;height:300px;left:40px;width:8px;border-radius:4px;background:#5DC4C3;box-shadow:0 0 30px 10px rgba(93,196,195,.45);opacity:0}
+.card.anim.s-win10 .scan{animation:sScan 2s linear calc(1.7s + var(--off,0s)) both}
+@keyframes sScan{0%{opacity:0;transform:translateX(0)}8%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translateX(990px)}}
+.s-win10 .flag{position:absolute;left:90px;right:90px;top:690px;text-align:center;background:#fff;color:#002A3A;font-weight:900;font-size:30px;padding:18px;border-radius:16px;--rot:-2deg;transform:rotate(-2deg)}
+.s-win10 .sub{position:absolute;left:80px;right:80px;top:835px;font-size:30px;font-weight:600;color:#cfe9ea;text-align:center}
+
+/* s-ooo: auto-reply gets marked up, then rewritten */
+.s-ooo{background:#E6F6F6;color:#002A3A}
+.s-ooo .H{position:absolute;left:80px;right:80px;top:62px;font-size:68px}
+.s-ooo .H .acc{color:#16737B}
+.s-ooo .mail{position:absolute;left:90px;right:90px;top:270px;background:#fff;border-radius:22px;box-shadow:0 30px 70px rgba(0,43,56,.14);overflow:hidden}
+.s-ooo .bar{display:flex;justify-content:space-between;align-items:center;background:#002A3A;color:#fff;padding:16px 26px;font-size:21px}
+.s-ooo .tg{display:flex;align-items:center;gap:10px;color:#9fd8d7;font-weight:700}
+.s-ooo .tg i{width:44px;height:24px;border-radius:14px;background:#5DC4C3;position:relative}.s-ooo .tg i:after{content:'';position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.s-ooo .to{padding:16px 26px 0;font-size:19px;color:#6B8790}.s-ooo .to b{color:#002A3A}
+.s-ooo .body{position:relative;height:360px;margin:12px 26px 22px;border:2px solid #E1E8EA;border-radius:14px}
+.s-ooo .v1,.s-ooo .v2{position:absolute;inset:0;padding:24px 26px;font-size:38px;line-height:1.5;font-weight:500}
+.s-ooo .v1{opacity:0}
+.s-ooo mark{color:inherit;background:linear-gradient(#bfe9e8,#bfe9e8) no-repeat;background-size:100% 100%;border-radius:6px}
+.card.anim.s-ooo mark{background-size:0% 100%;animation:mbsHl .5s ease-out calc(var(--d) + var(--off,0s)) forwards}
+.card.anim.s-ooo .v1{animation:sOut .35s calc(3.7s + var(--off,0s)) both}
+.card.anim.s-ooo .v2{animation:sIn .45s calc(4.0s + var(--off,0s)) both}
+.s-ooo .tag{display:none;position:absolute;background:#16737B;color:#fff;font-weight:800;font-size:21px;padding:10px 16px;border-radius:12px;box-shadow:0 10px 24px rgba(0,43,56,.25)}
+.card.anim.s-ooo .tag{display:block;animation:mbsPop .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + var(--off,0s)) forwards,sOut .3s calc(3.6s + var(--off,0s)) forwards}
+.s-ooo .t0{left:125px;top:640px}.s-ooo .t1{left:385px;top:640px}.s-ooo .t2{left:690px;top:640px}
+.s-ooo .sub{position:absolute;left:90px;right:90px;top:860px;font-size:28px;font-weight:700;color:#16737B}
+
+/* s-roadmap: white, year timeline with pins */
+.s-roadmap{background:#fff;color:#002A3A}
+.s-roadmap .eb{position:absolute;left:70px;top:70px;font-weight:900;font-size:22px;letter-spacing:5px;text-transform:uppercase;color:#16737B}
+.s-roadmap .H{position:absolute;left:70px;right:70px;top:114px;font-size:72px}
+.s-roadmap .H .acc{color:#16737B}
+.s-roadmap .yr{position:absolute;right:70px;top:300px;font-family:'Maven Pro',Inter,sans-serif;font-weight:900;font-size:64px;color:#5DC4C3}
+.s-roadmap .line{position:absolute;left:70px;right:70px;top:610px;height:8px;border-radius:4px;background:#002A3A}
+.s-roadmap .mo{position:absolute;left:70px;right:70px;top:630px;display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font-weight:800;font-size:24px;color:#6B8790}
+.s-roadmap .pin{position:absolute;width:220px;background:#002A3A;color:#fff;border-radius:16px;padding:14px 16px;text-align:center}
+.s-roadmap .pin b{display:block;font-size:23px}
+.s-roadmap .pin small{display:block;font-size:18px;color:#9fd8d7;margin-top:4px;font-weight:600}
+.s-roadmap .pin:after{content:'';position:absolute;left:50%;width:4px;margin-left:-2px;background:#002A3A}
+.s-roadmap .pin.up{top:420px}.s-roadmap .pin.up:after{top:100%;height:96px}
+.s-roadmap .pin.dn{top:715px;background:#5DC4C3;color:#002A3A}.s-roadmap .pin.dn small{color:#16737B}
+.s-roadmap .pin.dn:after{bottom:100%;height:42px;background:#5DC4C3}
+.s-roadmap .sub{position:absolute;left:70px;right:70px;top:870px;font-size:27px;font-weight:700;color:#16737B}
+.s-roadmap .sfoot{background:#002A3A;left:0;right:0;bottom:0;height:92px;padding:0 70px}
+
+/* s-wifi: router, gadgets sorted onto two networks */
+.s-wifi{background:radial-gradient(circle at 50% 40%,#0d5568 0,#002A3A 60%);color:#fff}
+.s-wifi .H{position:absolute;left:80px;right:80px;top:60px;font-size:66px}
+.s-wifi .H .acc{color:#5DC4C3}
+.s-wifi .rt{position:absolute;left:470px;top:330px;width:140px;text-align:center}
+.s-wifi .rt svg{width:140px;height:140px;fill:none;stroke:#5DC4C3;stroke-width:9;stroke-linecap:round}.s-wifi .rt circle{fill:#5DC4C3;stroke:none}
+.s-wifi .rt span{display:block;font-size:18px;font-weight:700;color:#9fd8d7;margin-top:-6px;white-space:nowrap;margin-left:-20px;margin-right:-20px}
+.s-wifi .zone{position:absolute;top:595px;height:300px;width:420px;border:3px dashed rgba(255,255,255,.35);border-radius:22px;padding:16px 26px}
+.s-wifi .zone b{display:block;font-size:28px}.s-wifi .zone small{font-size:18px;color:#9fd8d7;font-weight:600}
+.s-wifi .zone.g{left:70px}.s-wifi .zone.w{left:590px;border-color:#5DC4C3;border-style:solid;background:rgba(93,196,195,.1)}
+.s-wifi .dev{position:absolute;width:270px;display:flex;align-items:center;gap:12px;background:#fff;color:#002A3A;font-weight:800;font-size:22px;padding:10px 16px;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.s-wifi .dev.w{background:#5DC4C3}
+.s-wifi .dev i{font-style:normal;font-size:24px;width:30px;text-align:center}
+.s-wifi .dev.w{margin-left:30px}
+.card.anim.s-wifi .dev{animation:sMove 3s cubic-bezier(.4,0,.2,1) calc(var(--d) + var(--off,0s)) both}
+@keyframes sMove{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.5)}12%{opacity:1;transform:translate(var(--fx),var(--fy)) scale(1)}55%{transform:translate(var(--fx),var(--fy))}100%{opacity:1;transform:none}}
+.s-wifi .sub{position:absolute;left:80px;right:80px;top:908px;font-size:23px;font-weight:600;color:#cfe9ea;text-align:center}
+
+/* s-xmas: lights and snow */
+.s-xmas{background:linear-gradient(180deg,#001820 0%,#002A3A 55%,#0b4250 100%);color:#fff;text-align:center}
+.s-xmas .sn{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.8}
+.card.anim.s-xmas .sn{animation:sSnow var(--s) linear calc(var(--off,0s) - 3s) infinite}
+@keyframes sSnow{to{transform:translate(40px,1250px)}}
+.s-xmas .wire{position:absolute;left:0;top:30px;width:1080px;height:200px;fill:none;stroke:#0d2b33;stroke-width:5}
+.s-xmas .bulb{position:absolute;width:26px;height:38px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 22px 6px var(--c);margin-left:-13px}
+.s-xmas .bulb:before{content:'';position:absolute;left:7px;top:-10px;width:12px;height:12px;background:#2b3e44;border-radius:3px}
+.card.anim.s-xmas .bulb{animation:sBulb .4s calc(var(--d) + var(--off,0s)) both,sTw 1.6s ease-in-out calc(var(--d) + var(--off,0s) + 1s) infinite alternate}
+@keyframes sBulb{from{background:#2b3e44;box-shadow:none}}
+@keyframes sTw{to{box-shadow:0 0 8px 2px var(--c)}}
+.s-xmas .logo{position:absolute;left:50%;top:215px;height:100px;transform:translateX(-50%)}
+.card.anim.s-xmas .logo.a{animation-name:mbsUpC}
+.s-xmas .H{position:absolute;left:0;right:0;top:350px;font-size:112px;letter-spacing:-2px;white-space:nowrap}
+.s-xmas .H .acc{color:#5DC4C3}
+.s-xmas .rule{position:absolute;left:470px;width:140px;top:505px;height:7px;border-radius:4px;background:#5DC4C3}
+.s-xmas .b{position:absolute;left:140px;right:140px;top:550px;font-size:36px;font-weight:500;line-height:1.4;color:#d9eef0}
+.s-xmas .snowbank{position:absolute;left:-20px;right:-20px;bottom:-40px;height:200px;background:#fff;border-radius:50% 50% 0 0/70% 60% 0 0}
+.s-xmas .snowbank:before{content:'';position:absolute;left:520px;right:-40px;top:-50px;height:180px;background:#eef6f7;border-radius:50% 50% 0 0/80% 80% 0 0;z-index:-1}
+.s-xmas .ft{position:absolute;left:0;right:0;bottom:46px;font-size:24px;font-weight:700;color:#002A3A}
+
+/* s-restart: update prompt snoozed again and again */
+.s-restart{background:#EEF3F4;color:#002A3A}
+.s-restart .H{position:absolute;left:80px;right:80px;top:60px;font-size:70px}
+.s-restart .H .acc{color:#16737B}
+.s-restart .desk{position:absolute;left:80px;right:80px;top:270px;height:510px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0d5568,#002A3A 70%);box-shadow:0 30px 70px rgba(0,43,56,.2)}
+.s-restart .tb{position:absolute;left:0;right:0;bottom:0;height:54px;background:rgba(0,0,0,.35);display:flex;align-items:center;gap:12px;padding:0 20px}
+.s-restart .tb i{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.25)}
+.s-restart .tb span{margin-left:auto;color:#fff;font-weight:600;font-size:19px}
+.s-restart .dlg{position:absolute;left:70px;right:70px;top:160px;background:#fff;border-radius:18px;padding:26px 28px;display:flex;gap:22px;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.s-restart .dlg .ic{flex:none;width:64px;height:64px;border-radius:50%;background:#5DC4C3;color:#002A3A;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.s-restart .dlg b{font-size:30px}.s-restart .dlg small{display:block;font-size:20px;color:#4c6b74;margin-top:6px;line-height:1.35}
+.s-restart .btns{display:flex;gap:14px;margin-top:18px}
+.s-restart .btns span{padding:12px 20px;border-radius:10px;font-weight:800;font-size:20px;border:2px solid #b9c6cb}
+.s-restart .btns .go{background:#002A3A;color:#fff;border-color:#002A3A}
+.card.anim.s-restart .dlg{animation:sShake .275s ease-in-out calc(1.2s + var(--off,0s)) 8}
+@keyframes sShake{30%{transform:translateX(-10px)}60%{transform:translateX(8px)}}
+.s-restart .cnt{position:absolute;right:26px;top:24px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 20px;text-align:center;color:#fff}
+.s-restart .cnt small{display:block;font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9fd8d7}
+.s-restart .n{height:76px;overflow:hidden}
+.s-restart .roll{transform:translateY(-608px)}
+.s-restart .roll b{display:block;height:76px;font-family:'Maven Pro',Inter,sans-serif;font-weight:900;font-size:64px;line-height:76px}
+.card.anim.s-restart .roll{animation:sRoll 2.2s steps(8,end) calc(1.4s + var(--off,0s)) both}
+@keyframes sRoll{from{transform:none}to{transform:translateY(-608px)}}
+.s-restart .cur{left:560px;top:330px}
+.card.anim.s-restart .cur{animation:sCurIn .5s ease-out calc(.9s + var(--off,0s)) both,sClick .275s ease-in-out calc(1.2s + var(--off,0s)) 8}
+@keyframes sCurIn{from{opacity:0;transform:translate(200px,160px)}}
+@keyframes sClick{50%{transform:scale(.8)}}
+.s-restart .since{position:absolute;right:60px;top:735px;background:#002A3A;color:#fff;font-weight:900;font-size:28px;padding:14px 22px;border-radius:14px;--rot:4deg;transform:rotate(4deg)}
+.s-restart .sub{position:absolute;left:80px;right:80px;top:850px;font-size:28px;font-weight:700;color:#16737B}
+
+/* s-newyear: fireworks and a year flip */
+.s-newyear{background:radial-gradient(circle at 50% 35%,#0d4a5a 0,#002A3A 50%,#00141b 100%);color:#fff;text-align:center}
+.s-newyear .fw{position:absolute;width:300px;height:300px;opacity:.75}
+.s-newyear .fw line{stroke-width:6;stroke-linecap:round}
+.card.anim.s-newyear .fw{opacity:0;animation:sBurst 2.6s ease-out calc(var(--d) + var(--off,0s)) infinite}
+@keyframes sBurst{0%{opacity:0;transform:scale(.15)}12%{opacity:1}65%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
+.s-newyear .logo{position:absolute;left:50%;top:80px;height:100px;transform:translateX(-50%)}
+.card.anim.s-newyear .logo.a{animation-name:mbsUpC}
+.s-newyear .ctr{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:center}
+.s-newyear .flip{position:relative;height:230px;width:620px;overflow:hidden}
+.s-newyear .flip span{position:absolute;left:0;right:0;top:0;font-family:'Maven Pro',Inter,sans-serif;font-weight:900;font-size:220px;line-height:230px;letter-spacing:-4px}
+.s-newyear .flip .old{transform:translateY(-100%)}
+.s-newyear .flip .new{color:#5DC4C3}
+.card.anim.s-newyear .old{animation:sOldY .6s cubic-bezier(.7,0,.25,1) calc(1.7s + var(--off,0s)) both}
+.card.anim.s-newyear .new{animation:sNewY .6s cubic-bezier(.7,0,.25,1) calc(1.7s + var(--off,0s)) both}
+@keyframes sOldY{from{transform:none}to{transform:translateY(-100%)}}
+@keyframes sNewY{from{transform:translateY(100%)}to{transform:none}}
+.s-newyear .H{position:absolute;left:40px;right:40px;top:520px;font-size:104px;letter-spacing:-2px}
+.s-newyear .b{position:absolute;left:150px;right:150px;top:665px;font-size:32px;font-weight:500;line-height:1.4;color:#d9eef0}
+.s-newyear .ft{position:absolute;left:0;right:0;bottom:50px;font-size:24px;font-weight:700;color:rgba(255,255,255,.75)}

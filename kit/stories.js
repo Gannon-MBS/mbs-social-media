@@ -40,5 +40,5 @@ function storyHTML(p){
     <div class="stampx slam"${D(3.6)}>Review before you sign</div>
     <div class="H a"${D(.5)}>${hl(p.headline,p.accent)}</div>${sFoot(false,4.6)}</div>`;
   }
-  return '';
+  return (typeof storyHTML2==='function')?storyHTML2(p):'';
 }
