@@ -119,3 +119,12 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
 .card .k{font:700 24px Ubuntu;letter-spacing:.26em;color:var(--teal);text-transform:uppercase;margin-bottom:26px}
 .card h1{font:700 92px/1.04 Ubuntu;letter-spacing:-.015em;max-width:1500px}
 .card h3{font:500 38px Figtree;color:rgba(255,255,255,.82);margin-top:22px}
+
+/* standard intro */
+#intro .logo{position:absolute;left:50%;top:50%;width:600px;transform-origin:50% 50%}
+#intro .rings i{position:absolute;left:50%;top:50%;border:3px solid rgba(255,255,255,.5);border-radius:50%}
+#intro .itx{position:absolute;left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center}
+#intro h1{font-size:80px;max-width:1560px}
+.chips{display:flex;gap:22px;margin-top:56px}
+.chips div{display:flex;align-items:center;gap:14px;padding:16px 28px;border:2px solid rgba(93,196,195,.55);border-radius:40px;font:600 28px Figtree}
+.chips svg{width:34px;height:34px}

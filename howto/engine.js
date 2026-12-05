@@ -11,9 +11,26 @@ let STAGE;
 function rectOf(sel){const e=typeof sel==='string'?$(sel):sel;const r=e.getBoundingClientRect(),s=STAGE.getBoundingClientRect();return {x:r.left-s.left,y:r.top-s.top,w:r.width,h:r.height}}
 function center(sel){if(Array.isArray(sel))return {x:sel[0],y:sel[1]};const r=rectOf(sel);return {x:r.x+r.w/2,y:r.y+r.h/2}}
 
+const NEED_ICONS={computer:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+// Standard opening for every how-to: logo intro that names the guide (0-7 s), then a "You'll need" card (7 s to V.intro.until).
+function buildIntro(I){
+  STAGE.insertAdjacentHTML('afterbegin',`<div class="card" id="intro"><div class="rings"><i></i><i></i><i></i></div><img class="logo" src="assets/c_white.png">
+    <div class="itx"><div class="k">${I.kicker||'Client how-to'}</div><h1>${I.title}</h1>${I.sub?`<h3>${I.sub}</h3>`:''}</div></div>
+    <div class="card" id="needs"><div class="k">Before you start</div><h1>You'll need</h1><div class="chips">${I.needs.map(([ic,l])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2">${NEED_ICONS[ic]||''}</svg>${l}</div>`).join('')}</div></div>`);
+  window.V.layers.unshift(['#intro',0,7,.5],['#needs',7,I.until||12,.5]);
+  window.V.hooks=[t=>{
+    $$('#intro .rings i').forEach((r,i)=>{const d=clamp((t-.3-i*.45)/2.2);const R=200+d*700;Object.assign(r.style,{width:2*R+'px',height:2*R+'px',margin:`${-R}px 0 0 ${-R}px`,opacity:(1-d)*.6*(t>.3+i*.45)})});
+    const lp=prog(t,.2,1.6),up=prog(t,1.9,2.8),lg=$('#intro .logo');
+    lg.style.opacity=lp;lg.style.transform=`translate(-50%,-50%) translateY(${-up*270}px) scale(${(.85+.15*lp)*(1-.45*up)})`;
+    const tp=prog(t,2.3,3.1),tx=$('#intro .itx');tx.style.opacity=tp;tx.style.transform=`translateY(${(1-tp)*30}px)`;
+  },...(window.V.hooks||[])];
+}
+
 function initVideo(){
   STAGE=$('#stage');
   const V=window.V, total=Math.max(...V.steps.map(s=>s.n));
+  if(V.intro)buildIntro(V.intro);
   // build step panels
   for(const s of V.steps){
     const d=document.createElement('div');d.className='step';d.id='step'+s.n;

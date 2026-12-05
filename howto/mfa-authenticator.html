@@ -2,11 +2,6 @@
 <html><head><meta charset="utf-8"><title>How-to: Set up Microsoft Authenticator</title>
 <link rel="stylesheet" href="engine.css">
 <style>
-#intro .logo{width:600px}
-#intro .rings i{position:absolute;left:50%;top:50%;border:3px solid rgba(255,255,255,.5);border-radius:50%}
-.chips{display:flex;gap:22px;margin-top:56px}
-.chips div{display:flex;align-items:center;gap:14px;padding:16px 28px;border:2px solid rgba(93,196,195,.55);border-radius:40px;font:600 28px Figtree}
-.chips svg{width:34px;height:34px}
 .rules{display:flex;gap:34px;margin-top:60px}
 .rules .r{width:470px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(93,196,195,.35);border-radius:22px;padding:34px 34px 38px;opacity:0}
 .rules .r b{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--teal);color:var(--navy);font:700 28px Ubuntu;margin-bottom:20px}
@@ -51,15 +46,6 @@
 .dflt{margin-top:14px;padding:14px 16px;border:1px solid #ddd;font:400 15px Inter}
 </style></head>
 <body><div id="stage">
-
-<!-- intro + title -->
-<div class="card" id="intro"><div class="rings"><i></i><i></i><i></i></div><img class="logo" src="assets/c_white.png"><div class="k" style="margin-top:40px">Client how-to</div></div>
-<div class="card" id="title"><div class="k">Client how-to · Microsoft 365</div><h1>Set up Microsoft Authenticator</h1><h3>Protect your work account with multifactor sign-in</h3>
-  <div class="chips">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Your computer</div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Your phone</div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 5 minutes</div>
-  </div></div>
 
 <!-- browser -->
 <div class="abs br L" id="br">
@@ -133,6 +119,8 @@ $('#pW6').innerHTML=`<div class="wz"><h1>Keep your account secure</h1><div class
 $('#qrv').innerHTML=qrSVG();
 
 window.V={dur:154,
+ intro:{kicker:'Client how-to · Microsoft 365',title:'How to set up multifactor authentication (MFA) for Microsoft 365',sub:'Using the Microsoft Authenticator app, with your phone number as a backup',
+   needs:[['computer','Your computer'],['phone','Your phone'],['time','About 5 minutes']],until:12},
  steps:[
   {n:1,a:12,b:25,title:'Get the app on your phone',lines:[[12.6,'Open the <em>App Store</em> (iPhone) or <em>Google Play</em> (Android).'],[13.6,'Search for <em>Microsoft Authenticator</em> and install it.']],tip:[20.4,'<strong>Check the name</strong>The publisher should say Microsoft Corporation.']},
   {n:2,a:25,b:44,title:'Sign in on your computer',lines:[[25.6,'Open a web browser and go to <em>aka.ms/mfasetup</em>'],[28.6,'Sign in with your work email and password.'],[37.6,'At <em>More information required</em>, click Next.']],tip:[39,'<strong>Good to know</strong>This screen can also pop up on its own when you sign in to Outlook or Teams.']},
@@ -144,7 +132,7 @@ window.V={dur:154,
   {n:8,a:121.5,b:132,title:'Finish up',lines:[[122,'You\'ll see both methods: <em>Authenticator</em> and <em>Phone</em>.'],[126,'Click <em>Done</em>. Your account is protected.']]}
  ],
  layers:[
-  ['#intro',0,5,.5],['#title',5,12,.5],['#rules',132,146,.5],['#outro',146,154,.6],['#brand',12,132,.5],
+  ['#rules',132,146,.5],['#outro',146,154,.6],['#brand',12,132,.5],
   ['#br',25,132],['#ph',12,25],['#ph',52,132],
   ['#pNew',25,28,.2],['#pEmail',28,33,.2],['#pPw',33,37,.2],['#pMore',37,43,.2],['#pW1',43,51,.2],['#pW2',51,71,.2],['#pW3',71,83,.2],['#pW4',83,97.5,.2],['#pW5',97.5,101,.2],['#pP1',101,110.5,.2],['#pP2',110.5,117,.2],['#pP3',117,121,.2],['#pW6',121,133,.2],['#sms',111.8,117,.3],
   ['#psStore',0,25,.2],['#psAccounts',52,58.5,.2],['#nDim',53,55.8,.25],['#nDlg',53.4,55.8,.25],['#psAddType',58.5,64.5,.2],['#sDim',61.5,64.6,.25],['#sheet',61.6,64.6,.25],
@@ -172,9 +160,6 @@ window.V={dur:154,
   $('#camOk').style.opacity=t>=77.5?clamp((t-77.5)/.25):0;
   // number typing
   $('#numbox').textContent=t>=94.1?'38':t>=93.1?'3':'';
-  // intro rings + logo
-  const rs=$$('#intro .rings i');rs.forEach((r,i)=>{const d=clamp((t-.3-i*.45)/2.2);const R=200+d*700;Object.assign(r.style,{width:2*R+'px',height:2*R+'px',margin:`${-R}px 0 0 ${-R}px`,opacity:(1-d)*.6*(t>.3+i*.45)})});
-  const lp=prog(t,.2,1.6);$('#intro .logo').style.transform=`scale(${.85+.15*lp})`;$('#intro .logo').style.opacity=lp;
   $('#outro .hlogo').style.transform=`translateY(${(1-prog(t,146,147.2))*30}px)`;
  }]
 };
