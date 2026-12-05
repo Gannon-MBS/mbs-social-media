@@ -15,11 +15,15 @@
 #outro .hlogo{width:620px;margin-bottom:48px}
 #outro .line{font:500 40px Figtree;color:rgba(255,255,255,.9);margin-top:14px}
 #outro .line span{color:var(--teal);font-weight:700}
-.store .srch{margin:4px 18px 18px;background:#eeeef0;border-radius:12px;padding:11px 14px 11px 38px;font:400 16px Inter;position:relative;color:#111;height:42px}
+.abar{position:absolute;left:0;right:0;top:0;height:112px;background:#2264d1;color:#fff;display:flex;align-items:flex-end;gap:14px;padding:0 20px 16px;margin-top:-56px;position:relative}
+.abar b{flex:1;font:600 22px Inter}.abar span{font:400 22px Inter}.abar .plus{color:#fff;font:300 34px/1 Inter}
+.ps .abar+.lst,.ps .abar~.lst{margin-top:6px}
+.store{background:#000;color:#fff}.store .hd{color:#fff}
+.store .srch{margin:4px 18px 18px;background:#1c1c1e;color:#fff;border-radius:12px;padding:11px 14px 11px 38px;font:400 16px Inter;position:relative;height:42px}
 .store .srch:before{content:"";position:absolute;left:13px;top:12px;width:12px;height:12px;border:2px solid #888;border-radius:50%}
 .store .res{display:flex;gap:14px;align-items:center;padding:0 20px;opacity:0}
-.store .res .nm{flex:1}.store .res .nm b{display:block;font:600 16px Inter}.store .res .nm span{font:400 13px Inter;color:#666}
-.get{min-width:76px;height:32px;border-radius:16px;background:#eef0f4;color:#0a5bd0;font:700 14px/32px Inter;text-align:center;position:relative}
+.store .res .nm{flex:1}.store .res .nm b{display:block;font:600 16px Inter}.store .res .nm span{font:400 13px Inter;color:#98989f}
+.get{min-width:76px;height:32px;border-radius:16px;background:#0a84ff;color:#fff;font:700 14px/32px Inter;text-align:center;position:relative}
 .get svg{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px}
 .cam{position:absolute;inset:0;background:#0b0b0d;overflow:hidden}
 .cam .qrv{position:absolute;left:50%;top:44%;width:190px;height:190px;margin:-95px;background:#fff;padding:12px;border-radius:6px;opacity:.95}
@@ -75,9 +79,9 @@
 <!-- phone -->
 <div class="abs ph L" id="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
   <div class="ps store L" id="psStore"><div class="hd">Search</div><div class="srch" id="srch"></div>
-    <div class="res" id="res"><div class="authic" style="width:64px;height:64px"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div>
+    <div class="res" id="res"><div class="aic" style="width:78px;height:78px;flex:none;border-radius:22%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="SHG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fe0"/><stop offset="1" stop-color="#1b56b8"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="#fff"/><path d="M34 40 V31 a16 16 0 0 1 32 0 V40" fill="none" stroke="#1d4f9e" stroke-width="7"/><path d="M50 34 C38 34 27 37 24 41 C24 62 33 76 50 84 C67 76 76 62 76 41 C73 37 62 34 50 34Z" fill="url(#SHG)"/><circle cx="50" cy="52" r="9.5" fill="#62bdf2"/><path d="M33 75 C36 66 43 63 50 63 C57 63 64 66 67 75 C62 80 56 83 50 85 C44 83 38 80 33 75Z" fill="#62bdf2"/></svg></div>
       <div class="nm"><b>Microsoft Authenticator</b><span id="pub">Microsoft Corporation</span></div><div class="get" id="stGet">GET</div></div></div>
-  <div class="ps L" id="psAccounts"><div class="hd">Authenticator<span class="plus" id="aPlus">+</span></div><div style="text-align:center;margin-top:170px;color:#777;font:400 15px Inter">No accounts yet</div>
+  <div class="ps L" id="psAccounts"><div class="abar"><span>☰</span><b>Authenticator</b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="plus" id="aPlus">+</span></div><div style="text-align:center;margin-top:150px;color:#777;font:400 15px Inter">No accounts yet</div>
     <div class="dim L" id="nDim"></div><div class="dlg L" id="nDlg"><h5>Allow Authenticator to send you notifications?</h5><p>Notifications let you approve sign-ins with one tap.</p><div class="b"><div>Don't allow</div><div id="nAllow">Allow</div></div></div></div>
   <div class="ps L" id="psAddType"><div class="hd" style="font-size:20px">‹ &nbsp;Add account</div><div style="padding:6px 26px 10px;font:600 15px Inter;color:#555">What kind of account are you adding?</div>
     <div class="lst"><div class="it">Personal account</div><div class="it" id="tWork">Work or school account</div><div class="it">Other account (Google, Facebook, etc.)</div></div>
@@ -85,9 +89,9 @@
   <div class="ps L" id="psCamPerm" style="background:#0b0b0d"><div class="dim"></div><div class="dlg"><h5>Allow Authenticator to use your camera?</h5><p>The camera is used to scan QR codes.</p><div class="b"><div>Don't allow</div><div id="cAllow">Allow</div></div></div></div>
   <div class="ps dk L" id="psCam"><div class="cam"><div class="qrv" id="qrv"></div><div class="frame"><i></i><i></i><i></i><i></i></div><div class="scan" id="scan"></div>
     <div class="ok" id="camOk"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div class="cap">Scan QR code</div></div></div>
-  <div class="ps L" id="psAdded"><div class="hd">Authenticator<span class="plus">+</span></div>
-    <div class="lst acct"><div class="it" id="acct"><div class="authic" style="width:42px;height:42px;flex:none"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div><div>Your Company<small>you@yourcompany.com</small></div></div></div>
-    <div class="banner L" id="sms"><div style="width:36px;height:36px;flex:none;border-radius:9px;background:#34c759"></div><div><b>Messages · now</b><span>Use verification code 482913 for Microsoft authentication.</span></div></div><div class="banner L" id="bn"><div class="authic" style="width:36px;height:36px;flex:none"></div><div><b>Authenticator</b><span>Approve sign-in? Tap to respond.</span></div></div></div>
+  <div class="ps L" id="psAdded"><div class="abar"><span>☰</span><b>Authenticator</b><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="plus">+</span></div>
+    <div class="lst acct"><div class="it" id="acct"><div style="width:42px;height:42px;flex:none;border-radius:50%;background:#e8eef8;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#333" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div><div style="flex:1">Your Company<small>you@yourcompany.com</small></div><span style="color:#999;font-size:22px">›</span></div></div>
+    <div class="banner L" id="sms"><div style="width:36px;height:36px;flex:none;border-radius:9px;background:#34c759"></div><div><b>Messages · now</b><span>Use verification code 482913 for Microsoft authentication.</span></div></div><div class="banner L" id="bn"><div class="aic" style="width:36px;height:36px;flex:none;border-radius:22%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="SHG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fe0"/><stop offset="1" stop-color="#1b56b8"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="#fff"/><path d="M34 40 V31 a16 16 0 0 1 32 0 V40" fill="none" stroke="#1d4f9e" stroke-width="7"/><path d="M50 34 C38 34 27 37 24 41 C24 62 33 76 50 84 C67 76 76 62 76 41 C73 37 62 34 50 34Z" fill="url(#SHG)"/><circle cx="50" cy="52" r="9.5" fill="#62bdf2"/><path d="M33 75 C36 66 43 63 50 63 C57 63 64 66 67 75 C62 80 56 83 50 85 C44 83 38 80 33 75Z" fill="#62bdf2"/></svg></div><div><b>Authenticator</b><span>Approve sign-in? Tap to respond.</span></div></div></div>
   <div class="ps L" id="psApprove"><div class="ap"><h5>Are you trying to sign in?</h5><div class="who">Your Company<small>you@yourcompany.com</small></div>
     <p>Enter the number shown to sign in.</p><div class="numbox" id="numbox"></div><div class="bt"><div>No, it's not me</div><div id="apYes">Yes</div></div></div>
     <div class="kp"><div>1</div><div>2</div><div id="k3">3</div><div>4</div><div>5</div><div>6</div><div>7</div><div id="k8">8</div><div>9</div><div class="blank"></div><div>0</div><div class="blank"></div></div></div>
@@ -113,7 +117,7 @@
 function qrSVG(){let r=7,s='';const N=29;const fp=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
   for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))continue;r=(r*1103515245+12345)&0x7fffffff;if((r>>8)%2)s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
   return `<svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges">${s}${fp(0,0)}${fp(22,0)}${fp(0,22)}</svg>`}
-const AUTHIC=`<div class="authic ic"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div>`;
+const AUTHIC=`<div class="aic" style="width:84px;height:84px;flex:none;margin-top:2px;border-radius:22%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)"><svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="SHG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7fe0"/><stop offset="1" stop-color="#1b56b8"/></linearGradient></defs><rect width="100" height="100" rx="23" fill="#fff"/><path d="M34 40 V31 a16 16 0 0 1 32 0 V40" fill="none" stroke="#1d4f9e" stroke-width="7"/><path d="M50 34 C38 34 27 37 24 41 C24 62 33 76 50 84 C67 76 76 62 76 41 C73 37 62 34 50 34Z" fill="url(#SHG)"/><circle cx="50" cy="52" r="9.5" fill="#62bdf2"/><path d="M33 75 C36 66 43 63 50 63 C57 63 64 66 67 75 C62 80 56 83 50 85 C44 83 38 80 33 75Z" fill="#62bdf2"/></svg></div>`;
 const wz=(inner,foot)=>`<div class="wz"><h1>Keep your account secure</h1><div class="sub">Your organization requires you to set up the following methods of proving who you are.</div><div class="box"><h3>Microsoft Authenticator</h3>${inner}<div class="foot">${foot}</div></div></div>`;
 const btn=(id,l,g)=>`<span class="msbtn${g?' g':''}"${id?` id="${id}"`:''}>${l}</span>`;
 $('#pW1').innerHTML=wz(`<div class="row">${AUTHIC}<div class="tx"><h4>Start by getting the app</h4><p>On your phone, install the Microsoft Authenticator app. <a>Download now</a></p><p>After you install the Microsoft Authenticator app on your device, choose "Next".</p><p><a>I want to use a different authenticator app</a></p></div></div>`,`<span class="lk">I want to set up a different method</span><span class="btns">${btn('w1Next','Next')}</span>`);
@@ -158,9 +162,10 @@ window.V={dur:154,
   // url + tab title after redirects
   if(t>=28){$('#url').textContent=t<43?'login.microsoftonline.com':'mysignins.microsoft.com/register';$('#url').classList.remove('caret')}
   $('#tab').textContent=t<28?'New Tab':t<43?'Sign in to your account':'My Sign-Ins';
+  const dark=(t>=58.5&&t<64.5)||(t>=88.5&&t<96.5);$('.sb').style.color=dark?'#111':'#fff';
   // store GET -> download ring -> OPEN
   const g=$('#stGet');
-  if(t<17.1)g.textContent='GET';else if(t<19.5){const p=(t-17.1)/2.4;g.innerHTML=`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#d0d6e0" stroke-width="3"/><circle cx="15" cy="15" r="12" fill="none" stroke="#0a5bd0" stroke-width="3" stroke-dasharray="${75.4*p} 80" transform="rotate(-90 15 15)"/></svg>`}else g.textContent='OPEN';
+  if(t<17.1)g.textContent='GET';else if(t<19.5){const p=(t-17.1)/2.4;g.innerHTML=`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#3a3a3c" stroke-width="3"/><circle cx="15" cy="15" r="12" fill="none" stroke="#0a84ff" stroke-width="3" stroke-dasharray="${75.4*p} 80" transform="rotate(-90 15 15)"/></svg>`}else g.textContent='Open';g.style.background=t<17.1||t>=19.5?'#0a84ff':'transparent';
   // camera scan
   const q=$('#qrv'),cp=prog(t,72.5,76);q.style.transform=`perspective(500px) rotateX(${(1-cp)*25}deg) rotate(${(1-cp)*-12}deg) scale(${.55+cp*.45}) translate(${(1-cp)*40}px,${(1-cp)*60}px)`;q.style.opacity=.95*cp;
   const sc=$('#scan');sc.style.top=(200+((t*180)%240))+'px';sc.style.opacity=t>76&&t<77.5?1:0;
