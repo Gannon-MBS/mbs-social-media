@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>How-to: Set up Microsoft Authenticator</title>
+<link rel="stylesheet" href="engine.css">
+<style>
+#intro .logo{width:600px}
+#intro .rings i{position:absolute;left:50%;top:50%;border:3px solid rgba(255,255,255,.5);border-radius:50%}
+.chips{display:flex;gap:22px;margin-top:56px}
+.chips div{display:flex;align-items:center;gap:14px;padding:16px 28px;border:2px solid rgba(93,196,195,.55);border-radius:40px;font:600 28px Figtree}
+.chips svg{width:34px;height:34px}
+.rules{display:flex;gap:34px;margin-top:60px}
+.rules .r{width:470px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(93,196,195,.35);border-radius:22px;padding:34px 34px 38px;opacity:0}
+.rules .r b{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--teal);color:var(--navy);font:700 28px Ubuntu;margin-bottom:20px}
+.rules .r h4{font:700 34px/1.15 Ubuntu;margin-bottom:12px}
+.rules .r p{font:500 24px/1.45 Figtree;color:rgba(255,255,255,.85)}
+#outro .hlogo{width:620px;margin-bottom:48px}
+#outro .line{font:500 40px Figtree;color:rgba(255,255,255,.9);margin-top:14px}
+#outro .line span{color:var(--teal);font-weight:700}
+.store .srch{margin:4px 18px 18px;background:#eeeef0;border-radius:12px;padding:11px 14px 11px 38px;font:400 16px Inter;position:relative;color:#111;height:42px}
+.store .srch:before{content:"";position:absolute;left:13px;top:12px;width:12px;height:12px;border:2px solid #888;border-radius:50%}
+.store .res{display:flex;gap:14px;align-items:center;padding:0 20px;opacity:0}
+.store .res .nm{flex:1}.store .res .nm b{display:block;font:600 16px Inter}.store .res .nm span{font:400 13px Inter;color:#666}
+.get{min-width:76px;height:32px;border-radius:16px;background:#eef0f4;color:#0a5bd0;font:700 14px/32px Inter;text-align:center;position:relative}
+.get svg{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px}
+.cam{position:absolute;inset:0;background:#0b0b0d;overflow:hidden}
+.cam .qrv{position:absolute;left:50%;top:44%;width:190px;height:190px;margin:-95px;background:#fff;padding:12px;border-radius:6px;opacity:.95}
+.cam .frame{position:absolute;left:50%;top:44%;width:240px;height:240px;margin:-120px}
+.cam .frame i{position:absolute;width:44px;height:44px;border:5px solid #fff}
+.cam .frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:12px 0 0 0}
+.cam .frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 12px 0 0}
+.cam .frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 12px}
+.cam .frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 12px 0}
+.cam .scan{position:absolute;left:10px;right:10px;height:3px;background:#5DC4C3;box-shadow:0 0 14px #5DC4C3}
+.cam .ok{position:absolute;left:50%;top:44%;width:120px;height:120px;margin:-60px;border-radius:50%;background:#1f9d55;display:grid;place-items:center;opacity:0}
+.cam .cap{position:absolute;left:0;right:0;bottom:80px;text-align:center;font:500 15px Inter;color:#ddd}
+.ap{padding:8px 26px;text-align:center}
+.ap h5{font:700 22px Inter;margin:18px 0 18px}
+.ap .who{font:600 15px Inter}.ap .who small{display:block;font:400 13px Inter;color:#666;margin-top:3px}
+.ap p{font:400 14px Inter;color:#333;margin-top:18px}
+.ap .bt{display:flex;gap:10px;margin-top:20px}.ap .bt div{flex:1;padding:12px 0;border-radius:10px;font:600 15px Inter;background:#eef3fb;color:#0a5bd0}
+.ap .bt div+div{background:#0a5bd0;color:#fff}
+.newtab{position:absolute;inset:0;background:#f7f8fa;display:grid;place-items:center;font:500 18px Inter;color:#999}
+.wz .ok{display:flex;gap:14px;align-items:center;font:400 15px Inter}
+.wz .ok i{width:28px;height:28px;border-radius:50%;background:#107c10;display:grid;place-items:center}
+.dflt{margin-top:14px;padding:14px 16px;border:1px solid #ddd;font:400 15px Inter}
+</style></head>
+<body><div id="stage">
+
+<!-- intro + title -->
+<div class="card" id="intro"><div class="rings"><i></i><i></i><i></i></div><img class="logo" src="assets/c_white.png"><div class="k" style="margin-top:40px">Client how-to</div></div>
+<div class="card" id="title"><div class="k">Client how-to · Microsoft 365</div><h1>Set up Microsoft Authenticator</h1><h3>Protect your work account with multifactor sign-in</h3>
+  <div class="chips">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Your computer</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Your phone</div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="#5DC4C3" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 5 minutes</div>
+  </div></div>
+
+<!-- browser -->
+<div class="abs br L" id="br">
+  <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab" id="tab">New Tab</div><div class="addr" id="url"></div></div>
+  <div class="view">
+    <div class="pg L" id="pNew"><div class="newtab">Type an address</div></div>
+    <div class="pg L" id="pEmail"><div class="msbg"></div><div class="mscard"><div class="mslogo"><span class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>Microsoft</div>
+      <h1>Sign in</h1><div class="msin" id="inEmail" data-ph="Email, phone, or Skype"></div><div class="mslink">Can't access your account?</div><div class="msrow"><span class="msbtn" id="siNext">Next</span></div></div></div>
+    <div class="pg L" id="pPw"><div class="msbg"></div><div class="mscard"><div class="mslogo"><span class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>Microsoft</div>
+      <div class="msid">← you@yourcompany.com</div><h1>Enter password</h1><div class="msin" id="inPw" data-ph="Password"></div><div class="mslink">Forgot my password</div><div class="msrow"><span class="msbtn" id="pwNext">Sign in</span></div></div></div>
+    <div class="pg L" id="pMore"><div class="msbg"></div><div class="mscard"><div class="mslogo"><span class="sq"><i style="background:#f25022"></i><i style="background:#7fba00"></i><i style="background:#00a4ef"></i><i style="background:#ffb900"></i></span>Microsoft</div>
+      <div class="msid">you@yourcompany.com</div><h1>More information required</h1><p>Your organization needs more information to keep your account secure</p><div class="mslink">Use a different account</div><div class="mslink">Learn more</div><div class="msrow"><span class="msbtn" id="miNext">Next</span></div></div></div>
+    <div class="pg L" id="pW1"></div><div class="pg L" id="pW2"></div><div class="pg L" id="pW3"></div><div class="pg L" id="pW4"></div><div class="pg L" id="pW5"></div><div class="pg L" id="pW6"></div>
+  </div>
+</div>
+
+<!-- phone -->
+<div class="abs ph L" id="ph"><div class="scr"><div class="notch"></div><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="ps store L" id="psStore"><div class="hd">Search</div><div class="srch" id="srch"></div>
+    <div class="res" id="res"><div class="authic" style="width:64px;height:64px"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div>
+      <div class="nm"><b>Microsoft Authenticator</b><span id="pub">Microsoft Corporation</span></div><div class="get" id="stGet">GET</div></div></div>
+  <div class="ps L" id="psAccounts"><div class="hd">Authenticator<span class="plus" id="aPlus">+</span></div><div style="text-align:center;margin-top:170px;color:#777;font:400 15px Inter">No accounts yet</div>
+    <div class="dim L" id="nDim"></div><div class="dlg L" id="nDlg"><h5>Allow Authenticator to send you notifications?</h5><p>Notifications let you approve sign-ins with one tap.</p><div class="b"><div>Don't allow</div><div id="nAllow">Allow</div></div></div></div>
+  <div class="ps L" id="psAddType"><div class="hd" style="font-size:20px">‹ &nbsp;Add account</div><div style="padding:6px 26px 10px;font:600 15px Inter;color:#555">What kind of account are you adding?</div>
+    <div class="lst"><div class="it">Personal account</div><div class="it" id="tWork">Work or school account</div><div class="it">Other account (Google, Facebook, etc.)</div></div>
+    <div class="dim L" id="sDim"></div><div class="sheet L" id="sheet"><h5>Add work or school account</h5><span class="pill o">Sign in</span><span class="pill" id="sQR">Scan QR code</span></div></div>
+  <div class="ps L" id="psCamPerm" style="background:#0b0b0d"><div class="dim"></div><div class="dlg"><h5>Allow Authenticator to use your camera?</h5><p>The camera is used to scan QR codes.</p><div class="b"><div>Don't allow</div><div id="cAllow">Allow</div></div></div></div>
+  <div class="ps dk L" id="psCam"><div class="cam"><div class="qrv" id="qrv"></div><div class="frame"><i></i><i></i><i></i><i></i></div><div class="scan" id="scan"></div>
+    <div class="ok" id="camOk"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div class="cap">Scan QR code</div></div></div>
+  <div class="ps L" id="psAdded"><div class="hd">Authenticator<span class="plus">+</span></div>
+    <div class="lst acct"><div class="it" id="acct"><div class="authic" style="width:42px;height:42px;flex:none"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div><div>Your Company<small>you@yourcompany.com</small></div></div></div>
+    <div class="banner L" id="bn"><div class="authic" style="width:36px;height:36px;flex:none"></div><div><b>Authenticator</b><span>Approve sign-in? Tap to respond.</span></div></div></div>
+  <div class="ps L" id="psApprove"><div class="ap"><h5>Are you trying to sign in?</h5><div class="who">Your Company<small>you@yourcompany.com</small></div>
+    <p>Enter the number shown to sign in.</p><div class="numbox" id="numbox"></div><div class="bt"><div>No, it's not me</div><div id="apYes">Yes</div></div></div>
+    <div class="kp"><div>1</div><div>2</div><div id="k3">3</div><div>4</div><div>5</div><div>6</div><div>7</div><div id="k8">8</div><div>9</div><div class="blank"></div><div>0</div><div class="blank"></div></div></div>
+</div></div>
+
+<!-- from now on -->
+<div class="card" id="rules"><div class="k">From now on</div><h1>Three things to remember</h1>
+  <div class="rules">
+    <div class="r" id="r1"><b>1</b><h4>Type the number</h4><p>When you sign in, your screen shows a number. Type it into Authenticator and tap Yes.</p></div>
+    <div class="r" id="r2"><b>2</b><h4>Didn't sign in? Deny it.</h4><p>A request you didn't start means someone may have your password. Tap "No, it's not me" and call us right away.</p></div>
+    <div class="r" id="r3"><b>3</b><h4>New phone? Call first.</h4><p>Before you trade in or reset your old phone, call us so we can move Authenticator safely.</p></div>
+  </div></div>
+
+<!-- outro -->
+<div class="card" id="outro"><img class="hlogo" src="assets/h_white.png"><h1 style="font-size:70px">Stuck? A local tech will help.</h1>
+  <div class="line" style="margin-top:34px">Submit a ticket at <span>support.mbsks.com</span></div><div class="line">Call or text <span>(316) 516-8826</span></div></div>
+<img id="brand" src="assets/h_white.png">
+</div>
+
+<script src="engine.js"></script>
+<script>
+// fake (non-scannable) QR pattern
+function qrSVG(){let r=7,s='';const N=29;const fp=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if((x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20))continue;r=(r*1103515245+12345)&0x7fffffff;if((r>>8)%2)s+=`<rect x="${x}" y="${y}" width="1.02" height="1.02"/>`}
+  return `<svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges">${s}${fp(0,0)}${fp(22,0)}${fp(0,22)}</svg>`}
+const AUTHIC=`<div class="authic ic"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></div>`;
+const wz=(inner,foot)=>`<div class="wz"><h1>Keep your account secure</h1><div class="sub">Your organization requires you to set up the following methods of proving who you are.</div><div class="box"><h3>Microsoft Authenticator</h3>${inner}<div class="foot">${foot}</div></div></div>`;
+const btn=(id,l,g)=>`<span class="msbtn${g?' g':''}"${id?` id="${id}"`:''}>${l}</span>`;
+$('#pW1').innerHTML=wz(`<div class="row">${AUTHIC}<div class="tx"><h4>Start by getting the app</h4><p>On your phone, install the Microsoft Authenticator app. <a>Download now</a></p><p>After you install the Microsoft Authenticator app on your device, choose "Next".</p><p><a>I want to use a different authenticator app</a></p></div></div>`,`<span class="lk">I want to set up a different method</span><span class="btns">${btn('w1Next','Next')}</span>`);
+$('#pW2').innerHTML=wz(`<div class="row">${AUTHIC}<div class="tx"><h4>Set up your account</h4><p>If prompted, allow notifications. Then add an account, and select "Work or school".</p></div></div>`,`<span class="lk">I want to set up a different method</span><span class="btns">${btn('','Back',1)}${btn('w2Next','Next')}</span>`);
+$('#pW3').innerHTML=wz(`<div class="tx" style="padding-left:0"><h4>Scan the QR code</h4><p>Use the Microsoft Authenticator app to scan the QR code. This will connect the Microsoft Authenticator app with your account.</p><p>After you scan the QR code, choose "Next".</p><div style="display:flex;gap:22px;align-items:flex-end"><div id="qrb" style="width:120px;height:120px;margin:4px 0 0 0">${qrSVG()}</div><p style="margin:0"><a id="cantScan">Can't scan image?</a></p></div></div>`,`<span class="lk">I want to set up a different method</span><span class="btns">${btn('','Back',1)}${btn('w3Next','Next')}</span>`);
+$('#pW4').innerHTML=wz(`<div class="row">${AUTHIC}<div class="tx"><h4>Let's try it out</h4><p>Approve the notification we're sending to your app by entering the number shown below.</p><div class="bignum" id="bignum" style="margin-left:0">38</div></div></div>`,`<span class="lk">I want to set up a different method</span><span class="btns">${btn('','Back',1)}${btn('','Next')}</span>`);
+$('#pW5').innerHTML=wz(`<div class="row">${AUTHIC}<div class="tx"><div class="ok"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></i>Notification approved</div></div></div>`,`<span class="lk">I want to set up a different method</span><span class="btns">${btn('','Back',1)}${btn('w5Next','Next')}</span>`);
+$('#pW6').innerHTML=`<div class="wz"><h1>Keep your account secure</h1><div class="sub">Your organization requires you to set up the following methods of proving who you are.</div><div class="box"><h3>Success!</h3><div class="tx"><p>Great job! You have successfully set up your security info. Choose "Done" to continue signing in.</p><p style="font-weight:600">Default sign-in method:</p><div class="dflt" id="dflt">Microsoft Authenticator</div></div><div class="foot"><span></span><span class="btns">${btn('w6Done','Done')}</span></div></div></div>`;
+$('#qrv').innerHTML=qrSVG();
+
+window.V={dur:136,
+ steps:[
+  {n:1,a:12,b:25,title:'Get the app on your phone',lines:[[12.6,'Open the <em>App Store</em> (iPhone) or <em>Google Play</em> (Android).'],[13.6,'Search for <em>Microsoft Authenticator</em> and install it.']],tip:[20.4,'<strong>Check the name</strong>The publisher should say Microsoft Corporation.']},
+  {n:2,a:25,b:44,title:'Sign in on your computer',lines:[[25.6,'Open a web browser and go to <em>aka.ms/mfasetup</em>'],[28.6,'Sign in with your work email and password.'],[37.6,'At <em>More information required</em>, click Next.']],tip:[39,'<strong>Good to know</strong>This screen can also pop up on its own when you sign in to Outlook or Teams.']},
+  {n:3,a:44,b:52,title:'Start the setup',lines:[[44.6,'You installed the app in Step 1.'],[46,'Click <em>Next</em>.']]},
+  {n:4,a:52,b:72,title:'Add your work account in the app',lines:[[52.8,'Open <em>Authenticator</em> on your phone and allow notifications.'],[56.4,'Tap <em>+</em>, then <em>Work or school account</em>.'],[61.6,'Tap <em>Scan QR code</em> and allow the camera.'],[68.6,'Back on your computer, click <em>Next</em>.']]},
+  {n:5,a:72,b:86,title:'Scan the QR code',lines:[[72.6,'Point your phone at the QR code on your computer screen.'],[78.8,'Your work account shows up in the app.'],[80.8,'Click <em>Next</em> on your computer.']],tip:[75,'<strong>Camera won\'t scan?</strong>Click "Can\'t scan image?" or give us a call.']},
+  {n:6,a:86,b:104,title:'Approve the test',lines:[[86.6,'Your computer shows a two-digit number.'],[88.6,'Your phone asks: <em>Are you trying to sign in?</em>'],[92.4,'Type the number from your screen and tap <em>Yes</em>.'],[98,'Click <em>Next</em> on your computer.']]},
+  {n:7,a:104,b:114,title:'Finish up',lines:[[104.6,'Authenticator is now your default sign-in method.'],[108,'Click <em>Done</em>. Your account is protected.']],tip:[110,'<strong>Asked for a phone number too?</strong>Follow the prompts. Some companies require a backup method.']}
+ ],
+ layers:[
+  ['#intro',0,5,.5],['#title',5,12,.5],['#rules',114,128,.5],['#outro',128,136,.6],['#brand',12,114,.5],
+  ['#br',25,114],['#ph',12,25],['#ph',52,114],
+  ['#pNew',25,28,.2],['#pEmail',28,33,.2],['#pPw',33,37,.2],['#pMore',37,43,.2],['#pW1',43,51,.2],['#pW2',51,71,.2],['#pW3',71,83,.2],['#pW4',83,97.5,.2],['#pW5',97.5,101,.2],['#pW6',101,115,.2],
+  ['#psStore',0,25,.2],['#psAccounts',52,58.5,.2],['#nDim',53,55.8,.25],['#nDlg',53.4,55.8,.25],['#psAddType',58.5,64.5,.2],['#sDim',61.5,64.6,.25],['#sheet',61.6,64.6,.25],
+  ['#psCamPerm',64.5,67,.2],['#psCam',67,79,.2],['#psAdded',79,88.6,.2],['#psAdded',96.4,120,.2],['#bn',85.6,89,.3],['#psApprove',88.5,96.5,.2],['#res',14.8,99,.3],
+  ['#r1',116,130,.5],['#r2',117.2,130,.5],['#r3',118.4,130,.5]
+ ],
+ moves:[['#br',[[0,770,180,1.2],[52,690,250,.95]]],['#ph',[[0,1080,110,1.24],[50,1080,110,1.24],[52,1508,110,1.15]]]],
+ types:[['#url','aka.ms/mfasetup',26,27.4],['#inEmail','you@yourcompany.com',29,31],['#inPw','••••••••••••',33.8,35],['#srch','Microsoft Authenticator',13,14.5]],
+ cursor:{show:[[25.5,51.8],[68.6,83.5],[98,111.5]],
+  keys:[[25.5,[1400,760]],[31.6,'#siNext'],[35.6,'#pwNext'],[42.2,'#miNext'],[50.2,'#w1Next'],[68.6,[1150,640]],[70.3,'#w2Next'],[82.2,'#w3Next'],[98,[1150,600]],[100.3,'#w5Next'],[109.8,'#w6Done']],
+  clicks:[32,36,42.5,50.5,70.5,82.5,100.5,110]},
+ taps:[['#stGet',17],['#nAllow',55.3],['#aPlus',57.7],['#tWork',60.7],['#sQR',63.7],['#cAllow',66.2],['#bn',88],['#k3',93],['#k8',94],['#apYes',95.9]],
+ rings:[['#pub',20.4,23.8],['#miNext',39.4,42.2],['#qrb',73,77],['#bignum',89,92.2],['#numbox',93.2,95.4],['#dflt',104.8,108]],
+ hooks:[t=>{
+  // url + tab title after redirects
+  if(t>=28){$('#url').textContent=t<43?'login.microsoftonline.com':'mysignins.microsoft.com/register';$('#url').classList.remove('caret')}
+  $('#tab').textContent=t<28?'New Tab':t<43?'Sign in to your account':'My Sign-Ins';
+  // store GET -> download ring -> OPEN
+  const g=$('#stGet');
+  if(t<17.1)g.textContent='GET';else if(t<19.5){const p=(t-17.1)/2.4;g.innerHTML=`<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12" fill="none" stroke="#d0d6e0" stroke-width="3"/><circle cx="15" cy="15" r="12" fill="none" stroke="#0a5bd0" stroke-width="3" stroke-dasharray="${75.4*p} 80" transform="rotate(-90 15 15)"/></svg>`}else g.textContent='OPEN';
+  // camera scan
+  const q=$('#qrv'),cp=prog(t,72.5,76);q.style.transform=`perspective(500px) rotateX(${(1-cp)*25}deg) rotate(${(1-cp)*-12}deg) scale(${.55+cp*.45}) translate(${(1-cp)*40}px,${(1-cp)*60}px)`;q.style.opacity=.95*cp;
+  const sc=$('#scan');sc.style.top=(200+((t*180)%240))+'px';sc.style.opacity=t>76&&t<77.5?1:0;
+  $('#camOk').style.opacity=t>=77.5?clamp((t-77.5)/.25):0;
+  // number typing
+  $('#numbox').textContent=t>=94.1?'38':t>=93.1?'3':'';
+  // intro rings + logo
+  const rs=$$('#intro .rings i');rs.forEach((r,i)=>{const d=clamp((t-.3-i*.45)/2.2);const R=200+d*700;Object.assign(r.style,{width:2*R+'px',height:2*R+'px',margin:`${-R}px 0 0 ${-R}px`,opacity:(1-d)*.6*(t>.3+i*.45)})});
+  const lp=prog(t,.2,1.6);$('#intro .logo').style.transform=`scale(${.85+.15*lp})`;$('#intro .logo').style.opacity=lp;
+  $('#outro .hlogo').style.transform=`translateY(${(1-prog(t,128,129.2))*30}px)`;
+ }]
+};
+initVideo();
+</script></body></html>
