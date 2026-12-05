@@ -41,8 +41,8 @@ function draw(t){
   }
   for(const [sel,text,a,b] of V.types){
     const e=$(sel);const n=Math.round(text.length*clamp((t-a)/(b-a)));
-    if(t<a){e.textContent=e.dataset.ph||'';e.classList.toggle('ph',!!e.dataset.ph);e.classList.remove('caret')}
-    else{e.textContent=text.slice(0,n);e.classList.remove('ph');e.classList.toggle('caret',t<b+.6&&t>=a)}
+    if(t<a){e.textContent=e.dataset.ph||'';e.classList.toggle('phd',!!e.dataset.ph);e.classList.remove('caret')}
+    else{e.textContent=text.slice(0,n);e.classList.remove('phd');e.classList.toggle('caret',t<b+.6&&t>=a)}
   }
   // steps + progress
   let cur=0;

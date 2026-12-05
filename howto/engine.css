@@ -53,7 +53,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
 .mscard h1{font:600 24px Inter;margin-bottom:14px}
 .mscard p{font:400 15px/1.45 Inter;color:#1b1b1b;margin-bottom:12px}
 .msin{border-bottom:1px solid #666;height:36px;font:400 15px Inter;padding:7px 0;margin:6px 0 16px;color:#1b1b1b}
-.msin.ph{color:#666}
+.msin.phd,.tin.phd{color:#666}
 .mslink{font:400 13px Inter;color:var(--ms);margin-bottom:6px}
 .msbtn{display:inline-block;background:var(--ms);color:#fff;font:400 15px Inter;padding:7px 12px;min-width:108px;text-align:center}
 .msbtn.g{background:#ccc;color:#1b1b1b}
