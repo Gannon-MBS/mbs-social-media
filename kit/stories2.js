@@ -84,6 +84,20 @@ function storyHTML2(p){
     <div class="H a"${D(2.6)}>${hl(p.headline,p.accent)}</div>
     <div class="b a"${D(3.0)}>${esc(p.sub)}</div>
     <div class="ft a"${D(3.4)}>${esc(p.cta||'mbsks.com · Wichita, KS')}</div></div>`;}
+  /* password manager: sticky note, spreadsheet and browser prompt get flagged, then everything moves into one vault */
+  case 's-vault': return `<div class="card s-vault">
+    <div class="H a"${D(.2)}>${hl(p.headline,p.accent)}</div>
+    <div class="old">
+      <div class="it note a"${D(.8)}><span class="tape"></span><b>${esc(m.note)}</b></div>
+      <div class="it xl a"${D(1.15)}><div class="t">passwords.xlsx</div>${(m.sheet||[]).map(r=>`<div class="r"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>
+      <div class="it br a"${D(1.5)}><small>${esc(m.site)}</small><b>Save password?</b><div class="bb"><span class="s">Save</span><span>Never</span></div></div>
+      ${(m.flags||[]).map((t,i)=>`<div class="x slam f${i}"${D(2.1+i*.3)}>✕ ${esc(t)}</div>`).join('')}
+    </div>
+    <svg class="arr grow-x"${D(3.1)} viewBox="0 0 60 40"><path d="M4 20 H48 M36 8 L50 20 L36 32"/></svg>
+    <div class="vault zoom"${D(3.2)}><div class="vh"><span class="lk">🔒</span><b>Password manager</b></div>
+      ${(m.vault||[]).map((r,i)=>`<div class="vr a"${D(3.6+i*.2)}><i>${esc(r[0][0])}</i><div>${esc(r[0])}<small>••••••••••••••••</small></div><span class="ok pop"${D(4.0+i*.2)}>Strong ✓</span></div>`).join('')}
+      <div class="one a"${D(4.6)}>${esc(m.one)}</div></div>
+    <div class="sub a"${D(4.9)}>${esc(p.sub)}</div>${sFoot(true,5.1)}</div>`;
   }
   return '';
 }

@@ -176,3 +176,36 @@
 .s-newyear .H{position:absolute;left:40px;right:40px;top:520px;font-size:104px;letter-spacing:-2px}
 .s-newyear .b{position:absolute;left:150px;right:150px;top:665px;font-size:32px;font-weight:500;line-height:1.4;color:#d9eef0}
 .s-newyear .ft{position:absolute;left:0;right:0;bottom:50px;font-size:24px;font-weight:700;color:rgba(255,255,255,.75)}
+
+/* s-vault: scattered passwords flagged, then one vault */
+.s-vault{background:radial-gradient(circle at 70% 40%,#0b4a5c 0,#002A3A 60%);color:#fff}
+.s-vault .H{position:absolute;left:80px;right:80px;top:60px;font-size:66px}
+.s-vault .H .acc{color:#5DC4C3}
+.s-vault .old{position:absolute;left:60px;top:290px;width:440px;height:540px}
+.s-vault .it{position:absolute;left:0;width:400px;color:#002A3A;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.s-vault .note{top:0;left:20px;width:300px;height:150px;background:#fdf6c9;rotate:-4deg;padding:44px 24px 0;font-family:'Comic Sans MS','Segoe Print',cursive;font-size:30px}
+.s-vault .note .tape{position:absolute;left:105px;top:-14px;width:90px;height:30px;background:rgba(93,196,195,.75)}
+.s-vault .xl{top:180px;background:#fff;border-radius:12px;overflow:hidden;font-size:20px}
+.s-vault .xl .t{background:#1d6f42;color:#fff;font-weight:800;padding:10px 16px}
+.s-vault .xl .r{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dfe6e8}
+.s-vault .xl .r span{padding:9px 16px;font-weight:600}.s-vault .xl .r span+span{border-left:1px solid #dfe6e8;color:#b3403a}
+.s-vault .br{top:380px;left:30px;width:360px;background:#fff;border-radius:14px;padding:16px 20px;font-size:22px}
+.s-vault .br small{display:block;color:#6B8790;font-size:17px;font-weight:600}
+.s-vault .br .bb{display:flex;gap:10px;margin-top:12px}.s-vault .br .bb span{padding:8px 16px;border-radius:8px;background:#e3e9ec;font-weight:700;font-size:18px}.s-vault .br .bb .s{background:#1a6fd1;color:#fff}
+.s-vault .x{position:absolute;background:#b3403a;color:#fff;font-weight:800;font-size:20px;padding:8px 14px;border-radius:9px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:3}
+.s-vault .f0{left:190px;top:118px}.s-vault .f1{left:170px;top:328px}.s-vault .f2{left:200px;top:500px}
+.s-vault .arr{position:absolute;left:496px;top:530px;width:60px;height:40px;transform-origin:left}
+.s-vault .arr path{fill:none;stroke:#5DC4C3;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.s-vault .vault{position:absolute;left:566px;top:300px;width:450px;background:#fff;color:#002A3A;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.5);padding-bottom:20px}
+.s-vault .vh{display:flex;align-items:center;gap:12px;background:#16737B;color:#fff;padding:16px 22px;font-size:24px}
+.s-vault .vh .lk{font-size:26px}
+.s-vault .vr{display:flex;align-items:center;gap:14px;margin:12px 18px 0;padding:10px 12px;border-radius:12px;background:#F4F7F8;font-weight:700;font-size:21px}
+.s-vault .vr i{font-style:normal;width:40px;height:40px;border-radius:10px;background:#002A3A;color:#5DC4C3;display:flex;align-items:center;justify-content:center;font-weight:900;flex:none}
+.s-vault .vr small{display:block;color:#8a9da3;font-size:14px;letter-spacing:1px}
+.s-vault .vr .ok{margin-left:auto;background:#e4f5f4;color:#16737B;font-size:15px;font-weight:800;padding:6px 10px;border-radius:8px;white-space:nowrap}
+.s-vault .one{margin:16px 18px 0;text-align:center;font-weight:800;font-size:20px;color:#16737B}
+.s-vault .sub{position:absolute;left:80px;right:80px;top:862px;font-size:27px;font-weight:600;color:#cfe9ea;text-align:center}
+.card.anim.s-vault .old .it{animation:mbsUp .75s cubic-bezier(.2,.8,.2,1) calc(var(--d) + var(--off,0s)) both,svDim .6s ease-out calc(3.1s + var(--off,0s)) forwards}
+.card.anim.s-vault .x{animation:sSlam .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + var(--off,0s)) both}
+@keyframes svDim{to{opacity:.45;filter:grayscale(.6)}}
+.s-vault .old .it{opacity:.45;filter:grayscale(.6)}

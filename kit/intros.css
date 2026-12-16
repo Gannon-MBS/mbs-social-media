@@ -43,7 +43,7 @@
 .card.anim.bi .v-stream .st{position:absolute;top:0;width:3px;height:var(--h);background:linear-gradient(transparent,#5DC4C3);border-radius:2px;opacity:.8;transform:translateY(-300px);animation:fall .8s cubic-bezier(.5,0,.8,.6) var(--s) forwards}
 .card.anim.bi .v-stream .hl-mark{opacity:0;filter:blur(16px);transform:scale(.8);animation:blurIn .6s cubic-bezier(.2,.8,.2,1) .75s forwards}
 .card.anim.bi .v-stream .hl-word{opacity:0;filter:blur(12px);transform:translateX(70px);animation:blurIn .6s cubic-bezier(.2,.8,.2,1) .95s forwards}
-.card.anim.bi .v-stream .sweep{position:absolute;top:0;bottom:0;left:-25%;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:biSweep .7s ease-in-out 1.3s forwards}
+.card.anim.bi .v-stream .sweep{position:absolute;top:0;bottom:0;left:-25%;width:22%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:biSweep .7s ease-in-out 1.3s forwards,sweepOff .05s linear 2s forwards}@keyframes sweepOff{to{opacity:0}}
 /* outros */
 .card.anim.bi .bi-out img.oh{width:640px}
 .card.anim.bi .bi-out img.oc{width:420px}
