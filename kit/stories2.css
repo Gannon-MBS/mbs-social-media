@@ -204,7 +204,7 @@
 .s-vault .vr small{display:block;color:#8a9da3;font-size:14px;letter-spacing:1px}
 .s-vault .vr .ok{margin-left:auto;background:#e4f5f4;color:#16737B;font-size:15px;font-weight:800;padding:6px 10px;border-radius:8px;white-space:nowrap}
 .s-vault .one{margin:16px 18px 0;text-align:center;font-weight:800;font-size:20px;color:#16737B}
-.s-vault .sub{position:absolute;left:80px;right:80px;top:862px;font-size:27px;font-weight:600;color:#cfe9ea;text-align:center}
+.s-vault .sub{position:absolute;left:80px;right:80px;top:868px;font-family:"Maven Pro",Inter,sans-serif;font-size:38px;font-weight:800;color:#fff;text-align:center;letter-spacing:-.5px}
 .card.anim.s-vault .old .it{animation:mbsUp .75s cubic-bezier(.2,.8,.2,1) calc(var(--d) + var(--off,0s)) both,svDim .6s ease-out calc(3.1s + var(--off,0s)) forwards}
 .card.anim.s-vault .x{animation:sSlam .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + var(--off,0s)) both}
 @keyframes svDim{to{opacity:.45;filter:grayscale(.6)}}
