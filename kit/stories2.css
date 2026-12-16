@@ -209,3 +209,31 @@
 .card.anim.s-vault .x{animation:sSlam .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + var(--off,0s)) both}
 @keyframes svDim{to{opacity:.45;filter:grayscale(.6)}}
 .s-vault .old .it{opacity:.45;filter:grayscale(.6)}
+
+/* s-fakes: Christmas phishing lock screen, 18 s */
+.s-fakes{background:radial-gradient(circle at 75% 30%,#0b4a5c 0,#002A3A 55%,#001820 100%);color:#fff}
+.s-fakes .sn{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.55}
+.card.anim.s-fakes .sn{animation:sfSnow var(--s) linear calc(var(--off,0s) - 4s) infinite}
+@keyframes sfSnow{to{transform:translateY(1250px)}}
+.s-fakes .eb{position:absolute;left:70px;top:80px;color:#5DC4C3;font-weight:800;font-size:22px;letter-spacing:4px;text-transform:uppercase}
+.s-fakes .H{position:absolute;left:70px;width:480px;top:122px;font-size:68px}
+.s-fakes .H .acc{color:#ff6b5e}
+.s-fakes .all{position:absolute;left:70px;top:330px;--rot:-4deg;background:#e0463a;color:#fff;font-family:'Maven Pro',Inter,sans-serif;font-weight:900;font-size:40px;padding:10px 22px;border-radius:12px;transform:rotate(-4deg);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.s-fakes .tips{position:absolute;left:70px;width:470px;top:450px;display:flex;flex-direction:column;gap:18px}
+.s-fakes .tips>div{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.08);border-left:5px solid #5DC4C3;border-radius:12px;padding:16px 18px;font-size:24px;font-weight:700;line-height:1.25}
+.s-fakes .tips i{font-style:normal;color:#5DC4C3;font-family:'Maven Pro',Inter,sans-serif;font-weight:900;font-size:28px}
+.s-fakes .tips small{display:block;font-size:18px;font-weight:500;color:rgba(255,255,255,.66);margin-top:4px}
+.s-fakes .ph{position:absolute;left:590px;top:60px;width:440px;height:1100px;border-radius:60px;border:14px solid #0b1418;background:linear-gradient(170deg,#3a5a66,#14303a 55%,#0b1d24);box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 2px #2a3a40;padding:0 14px;overflow:hidden}
+.s-fakes .clk{text-align:center;padding:34px 0 4px;color:#fff}
+.s-fakes .clk small{display:block;font-size:20px;font-weight:600;opacity:.85}
+.s-fakes .clk b{font-family:'Maven Pro',Inter,sans-serif;font-size:96px;font-weight:700;line-height:1}
+.s-fakes .nt{position:relative;margin-top:30px;background:rgba(240,244,246,.94);color:#002A3A;border-radius:22px;padding:12px 16px 14px}
+.s-fakes .nh{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:#5a7680;text-transform:uppercase;letter-spacing:.5px}
+.s-fakes .nh em{margin-left:auto;font-style:normal;text-transform:none;font-weight:600}
+.s-fakes .ap{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.s-fakes .ap.ms{background:#2fa46b}.s-fakes .ap.ml{background:#1a6fd1}
+.s-fakes .nt b{display:block;font-size:19px;margin-top:4px}
+.s-fakes .nt p{font-size:17px;line-height:1.3;margin-top:2px;color:#33555f}
+.s-fakes .fk{position:absolute;right:-6px;top:-12px;--rot:-10deg;transform:rotate(-10deg);border:4px solid #e0463a;color:#e0463a;background:rgba(255,255,255,.9);font-family:'Maven Pro',Inter,sans-serif;font-weight:900;font-size:26px;letter-spacing:3px;padding:0 10px;border-radius:8px}
+.s-fakes .why{position:absolute;right:14px;bottom:-14px;background:#e0463a;color:#fff;font-weight:800;font-size:16px;padding:5px 10px;border-radius:7px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.s-fakes .sfoot{left:70px;right:auto;width:470px;bottom:44px}

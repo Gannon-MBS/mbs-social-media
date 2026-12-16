@@ -98,6 +98,16 @@ function storyHTML2(p){
       ${(m.vault||[]).map((r,i)=>`<div class="vr a"${D(3.6+i*.2)}><i>${esc(r[0][0])}</i><div>${esc(r[0])}<small>••••••••••••••••</small></div><span class="ok pop"${D(4.0+i*.2)}>Strong ✓</span></div>`).join('')}
       <div class="one a"${D(4.6)}>${esc(m.one)}</div></div>
     <div class="sub a"${D(4.9)}>${esc(p.sub)}</div>${sFoot(true,5.1)}</div>`;
+  /* Christmas phishing: lock-screen notifications pile up, each gets stamped FAKE, then the tips (long 18 s cut) */
+  case 's-fakes': return `<div class="card s-fakes">${Array.from({length:34},(_,i)=>`<i class="sn" style="left:${(i*131)%1080}px;top:${-30-((i*211)%1100)}px;--s:${5+(i%5)}s;--z:${3+(i%4)*2}px"></i>`).join('')}
+    <div class="eb a"${D(.2)}>${esc(p.eyebrow)}</div>
+    <div class="H a"${D(.4)}>${hl(p.headline,p.accent)}</div>
+    <div class="all slam"${D(8.6)}>${esc(m.reveal)}</div>
+    <div class="tips">${(p.points||[]).map((t,i)=>`<div class="a"${D(9.4+i*.8)}><i>${i+1}</i><div>${esc(t.title)}${t.sub?`<small>${esc(t.sub)}</small>`:''}</div></div>`).join('')}</div>
+    <div class="ph a"${D(.5)}><div class="clk"><small>${esc(m.day)}</small><b>9:41</b></div>
+      ${(m.notes||[]).map((n,i)=>`<div class="nt drop"${D(1.2+i*.9)}><div class="nh"><span class="ap ${n.app==='Mail'?'ml':'ms'}">${n.app==='Mail'?'✉':'💬'}</span>${esc(n.app)}<em>${esc(n.ago)}</em></div><b>${esc(n.from)}</b><p>${esc(n.body)}</p>
+        <div class="fk slam"${D(5.0+i*.8)}>FAKE</div><div class="why pop"${D(5.3+i*.8)}>${esc(n.why)}</div></div>`).join('')}</div>
+    ${sFoot(true,11.8)}</div>`;
   }
   return '';
 }

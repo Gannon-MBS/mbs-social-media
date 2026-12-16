@@ -33,7 +33,7 @@
 .card.anim.bi .bi-in .bi-bar{position:absolute;left:50%;top:calc(44% + 205px);width:180px;height:6px;margin-left:-90px;background:#5DC4C3;border-radius:3px;transform:scaleX(0);animation:mbsGrowX .5s cubic-bezier(.2,.8,.2,1) 1.15s forwards}
 .card.anim.bi .bi-in .bi-tag{position:absolute;left:0;right:0;top:calc(44% + 235px);text-align:center;color:#cfe9ea;font-family:Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:7px;text-transform:uppercase;opacity:0;animation:mbsUp .6s cubic-bezier(.2,.8,.2,1) 1.25s forwards}
 .card.anim.bi .bi-in .bi-sweep{position:absolute;top:0;bottom:0;left:-30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-18deg);animation:biSweep .7s ease-in-out 1.15s forwards}
-.card.anim.bi .bi-out{display:flex;position:absolute;inset:0;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#0d5568 0,#002A3A 55%,#00141b 100%);color:#fff;font-family:Inter,sans-serif;clip-path:inset(100% 0 0 0);animation:biUp .6s cubic-bezier(.7,0,.25,1) calc(var(--off) + 6.7s) forwards}
+.card.anim.bi .bi-out{display:flex;position:absolute;inset:0;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#0d5568 0,#002A3A 55%,#00141b 100%);color:#fff;font-family:Inter,sans-serif;clip-path:inset(100% 0 0 0);animation:biUp .6s cubic-bezier(.7,0,.25,1) calc(var(--off) + var(--hold,6.7s)) forwards}
 .card.anim.bi .bi-out img{width:420px;margin-bottom:10px}
 .card.anim.bi .bi-out .o1{font-family:'Maven Pro',Inter,sans-serif;font-weight:800;font-size:54px}
 .card.anim.bi .bi-out .o1 span{color:#5DC4C3}
